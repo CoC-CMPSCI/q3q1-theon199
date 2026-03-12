@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include <cmath>
 
 int main() {
@@ -9,14 +10,23 @@ int main() {
     double b;
     double c;
 
+    //Getting user-input
     std::cin >> a >> b >> c;
-    //printing out the values for checking
-    std::cout << a << b << c << std::endl;
 
     //Math process
 
     double x1 = (-b + std::sqrt((b * b) - (4 * a * c))) / (2 * a);
-    std::cout << x1 << std::endl;
+    double x2 = (-b - std::sqrt((b * b) - (4 * a * c))) / (2 * a);
+
+    //setting precision
+    std::cout << std::fixed << std::setprecision(2);
+
+    //Ordering
+    if (x1 > x2) {
+        std::cout << x1 << " " << x2 << std::endl;
+    } else {
+        std::cout << x2 << " " << x1 << std::endl;
+    }
 
     return 0;
 }
